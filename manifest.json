@@ -1,21 +1,16 @@
+
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/",
   "name": "Only Alert",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "Only Alert",
+  "description": "Emergency personal safety app with SOS alerts, siren and live location.",
   "start_url": "/",
-  "theme_color": "#ffffff",
-  "description": "Emergency personal safety web app with SOS, siren, live location, and stealth calculator mode.",
-  "icons": [
-    {
-      "src": "https://only-alert-app.netlify.app/favicon.ico",
-      "sizes": "192x192",
-      "type": "image/png"
-    }
-  ]
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
 }
+
 
   
