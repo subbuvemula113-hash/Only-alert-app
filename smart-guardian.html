@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Only Alert - Smart Guardian Mode</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #12101b;
+      color: #ffffff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Smart Guardian Card -->
+    <div id="smart-guardian-card" style="background: #1e1b2e; border: 1px solid #3b3355; border-radius: 14px; padding: 16px; margin: 15px 0; color: #fff; text-align: center;">
+      <h3 style="margin: 0 0 8px 0; color: #4ade80;">🛡️ Smart Guardian Mode</h3>
+      <p style="font-size: 13px; color: #ccc; margin-bottom: 12px;">ప్రయాణం పూర్తయ్యే వరకు భద్రతా చెక్-ఇన్</p>
+
+      <div id="guardian-setup">
+        <select id="guardian-minutes" style="padding: 8px 12px; border-radius: 8px; border: none; background: #2d2842; color: #fff; margin-bottom: 10px; width: 100%;">
+          <option value="15">15 నిమిషాలు</option>
+          <option value="30" selected>30 నిమిషాలు</option>
+          <option value="60">1 గంట</option>
+          <option value="1">1 నిమిషం (టెస్ట్ కోసం)</option>
+        </select>
+        <br>
+        <button onclick="startGuardian()" style="background: #16a34a; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px;">
+          Guardian Mode ఆన్ చేయండి
+        </button>
+      </div>
+
+      <div id="guardian-active" style="display: none;">
+        <div style="font-size: 28px; font-weight: bold; color: #facc15; margin: 12px 0;" id="guardian-timer">30:00</div>
+        <p style="font-size: 12px; color: #9ca3af; margin-bottom: 14px;">సమయం ముగిసేలోపు మీరు చేరుకున్నట్లు నిర్ధారించండి</p>
+        <button onclick="stopGuardianSafe()" style="background: #2563eb; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px;">
+          ✅ నేను సురక్షితంగా చేరుకున్నాను
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let guardianInterval = null;
+    let guardianSecondsLeft = 0;
+
+    function startGuardian() {
+      const mins = parseInt(document.getElementById('guardian-minutes').value, 10);
+      guardianSecondsLeft = mins * 60;
+
+      document.getElementById('guardian-setup').style.display = 'none';
+      document.getElementById('guardian-active').style.display = 'block';
+      updateGuardianDisplay();
+
+      guardianInterval = setInterval(() => {
+        guardianSecondsLeft--;
+        updateGuardianDisplay();
+
+        if (guardianSecondsLeft <= 0) {
+          clearInterval(guardianInterval);
+          guardianInterval = null;
+          alert("⚠️ Smart Guardian అలర్ట్! సమయం ముగిసింది — SOS ట్రిగ్గర్ అవుతోంది!");
+          // మీ యాప్‌లో ఇప్పటికే ఉన్న SOS ఫంక్షన్‌ను ఇక్కడ కాల్ చేయండి:
+          if (typeof triggerSOS === "function") {
+            triggerSOS();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateGuardianDisplay() {
+      const m = Math.floor(guardianSecondsLeft / 60);
+      const s = guardianSecondsLeft % 60;
+      document.getElementById('guardian-timer').textContent =
+        String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function stopGuardianSafe() {
+      if (guardianInterval) {
+        clearInterval(guardianInterval);
+        guardianInterval = null;
+      }
+      document.getElementById('guardian-active').style.display = 'none';
+      document.getElementById('guardian-setup').style.display = 'block';
+      alert("✅ మీరు సురక్షితంగా చేరుకున్నట్లు నమోదైంది!");
+    }
+  </script>
+</body>
+</html>
