@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Only alert",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Only alert",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Emergency personal safety web app with SOS, siren, live location, and stealth calculator mode."
+}
